@@ -1,0 +1,11 @@
+﻿@model Study.Entities.Project
+@{ ViewData["Title"] = Model.Name; }
+
+<a asp-action="Index" class="btn btn-link mb-3">← К списку проектов</a>
+
+<h2>@Model.Name</h2>
+<p>@Model.Description</p>
+<p class="text-muted">Создан: @Model.CreatedDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+
+<hr />
+<p class="text-muted">Задачи появятся в следующем срезе.</p>

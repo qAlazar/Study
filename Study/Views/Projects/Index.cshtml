@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Study.Entities.Project>
+@{
+    ViewData["Title"] = "Проекты";
+}
+
+<h2>Мои проекты</h2>
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<form asp-action="Create" method="post" class="mb-4">
+    @Html.AntiForgeryToken()
+    <div class="row g-2">
+        <div class="col-md-4">
+            <input name="name" class="form-control" placeholder="Название проекта" required />
+        </div>
+        <div class="col-md-5">
+            <input name="description" class="form-control" placeholder="Описание (необязательно)" />
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-success w-100">Создать проект</button>
+        </div>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Проектов пока нет. Создайте первый.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@p.Name</h5>
+                        <p class="card-text">@p.Description</p>
+                        <p class="text-muted small">Создан: @p.CreatedDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+                        <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-primary btn-sm">Открыть</a>
+                        <form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Удалить проект?')">
+                                Удалить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
